@@ -108,7 +108,7 @@ function start() {
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Satu siklus gambar untuk perubahan manual dan transisi kamera.
+  // loop render buat gerak manual sama transisi kamera
   let pending = false;
   let motion = null;
 
@@ -149,7 +149,7 @@ function start() {
 
   controls.addEventListener('start', interrupt);
 
-  // Interpolasi sudut orbit agar kamera mengitari ruangan lewat lintasan terpendek.
+  // animasi pindah kamera lewat sudut terdekat
   function moveCamera(target, distance, polar, azimuth, duration, zoom = false) {
     const phi = controls.getPolarAngle();
     const theta = controls.getAzimuthalAngle();
@@ -193,7 +193,7 @@ function start() {
     if (t === 1) motion = null;
   }
 
-  // Jarak kamera dihitung dari proyeksi sudut-sudut ruangan pada layar.
+  // atur jarak kamera biar seluruh ruangan pas di layar
   function fit(name, duration = 740) {
     setView(name);
     const axes = {
@@ -268,7 +268,7 @@ function start() {
   $('#plus').onclick = () => zoom(0.86);
   $('#minus').onclick = () => zoom(1 / 0.86);
 
-  // Slider dan nilai transformasi selalu merujuk pada objek aktif.
+  // slider buat atur posisi, rotasi, dan skala objek yang lagi dipilih
   const fields = {};
   function slider(parent, id, title, symbol, min, max, step, unit, onInput) {
     const axis = parent === '#position';
@@ -346,7 +346,7 @@ function start() {
     redraw();
   };
 
-  // Raycaster membedakan klik objek dari gerakan orbit.
+  // raycaster buat bedain klik objek sama geser kamera
   const ray = new T.Raycaster();
   const pointer = new T.Vector2();
 
@@ -435,7 +435,7 @@ function start() {
   mode(false);
   resize();
 
-  // Foto tetap lokal. File proyek berlaku sebagai nilai awal untuk pengunjung baru.
+  // simpan foto di localStorage, defaultnya ngambil dari assets/foto.js
   const photoKey = 'ruang3d-foto';
 
   function enableExport(url) {

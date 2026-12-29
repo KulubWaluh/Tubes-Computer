@@ -1,4 +1,4 @@
-// Ukuran dunia dinyatakan dalam meter. Sumbu Y mengarah ke atas.
+// satuan dalam meter, sumbu Y ke atas
 function buildRoom(scene) {
   const T = THREE;
   const PI = Math.PI;
@@ -9,7 +9,7 @@ function buildRoom(scene) {
     return seed / 2147483647;
   }
 
-  // Tekstur dibuat satu kali di kanvas agar proyek juga berjalan lewat file://.
+  // bikin tekstur di canvas biar tetep jalan waktu dibuka langsung via file://
   function texture(w, h, draw) {
     const canvas = document.createElement('canvas');
     canvas.width = w;
@@ -351,7 +351,7 @@ function buildRoom(scene) {
     }
   }
 
-  // Dua sisi terbuka untuk melihat ruangan seperti maket.
+  // dinding depan & kanan dibiarin kebuka biar kelihatan kayak maket
   const base = group(scene);
   const back = group(scene, 0, 0, -3);
   const left = group(scene, -3.6, 0, 0);
@@ -426,7 +426,7 @@ function buildRoom(scene) {
     }
   }
 
-  // Tepi tempat tidur, kasur, duvet, dan lipatan selimut.
+  // kasur, dipan, sama selimut
   const bed = object('Tempat tidur', -1.864, 0, 1.605);
   shadow(bed, 0, 0, 4.81, 3.26);
   box(bed, metal, 0, 0.21, 0, 3.27, 0.38, 2.11, 0.07);
@@ -455,7 +455,7 @@ function buildRoom(scene) {
     pillow.rotation.y = side * 0.072;
   }
 
-  // Karpet dengan jahitan tepi.
+  // karpet
   const mat = object('Karpet', 1.13, 0, 0.377);
   box(mat, cloth('#35334c'), 0, 0.022, 0, 3.68, 0.041, 4.14, 0.018);
   for (const s of [-1, 1]) {
@@ -463,7 +463,7 @@ function buildRoom(scene) {
     box(mat, '#777298', 0, 0.044, s * 1.945, 3.465, 0.003, 0.018);
   }
 
-  // Rak buku di sudut dan bingkai foto yang teksturnya dapat diganti.
+  // rak buku sudut + bingkai foto
   const shelf = object('Rak buku', -2.58, 0, -2.559);
   shadow(shelf, 0, 0, 2.71, 1.62);
   box(shelf, metal, 0, 1.365, -0.29, 1.45, 2.723, 0.058);
@@ -521,7 +521,7 @@ function buildRoom(scene) {
   halo(bedside, 0, 1.144, 0.154, '#ff8756', 1.24, 1.253, 0.59);
   point(bedside, '#ff9959', 0.038, 1.26, -0.043, 1.08, 2.5);
 
-  // Meja, monitor, aksesori dan unit PC.
+  // meja, monitor, PC, sama aksesorisnya
   const desk = object('Meja komputer', 0.541, 0, -2.238);
   shadow(desk, 0, 0, 5.43, 2.73);
   box(desk, '#464355', 0, 1.006, 0, 4.324, 0.123, 1.329, 0.043);
@@ -612,7 +612,7 @@ function buildRoom(scene) {
   ball(input, trim, 0.651, 0.065, 0.009, 0.096, 0.062, 0.148);
   box(input, blue, 0.65, 0.123, 0, 0.01, 0.01, 0.093);
 
-  // Panel akustik, seni dinding, lampu segitiga, rak gantung.
+  // hiasan dinding, panel akustik, lampu segitiga, rak gantung
   const wallArt = object('Poster', -1.153, 2.847, -2.904);
   box(wallArt, black, 0, 0, 0, 0.927, 1.235, 0.07, 0.013);
   plane(wallArt, print(landscape(true)), 0, 0, 0.039, 0.835, 1.129);
@@ -656,7 +656,7 @@ function buildRoom(scene) {
   shadow(pot, 0, 0, 1.5, 1.48);
   plant(pot, 0, 0, 0, 1.408, '#b7b6cf');
 
-  // Kursi putar dengan lima roda dan bantalan samping.
+  // kursi gaming
   const chair = object('Kursi gaming', 0.708, 0.048, -0.201, -0.436);
   shadow(chair, 0, 0, 1.92, 1.803);
 
@@ -690,7 +690,7 @@ function buildRoom(scene) {
     box(rest, ivory, s * 0.046, 1.095, 0.218, 0.029, 0.117, 0.009).rotation.z = -s * 0.85;
   }
 
-  // Lampu utama, cahaya langit dan pantulan LED.
+  // setup lampu ruangan & LED
   const ambient = new T.HemisphereLight('#ece7ff', '#bea9ff', 1.35);
   scene.add(ambient);
 
@@ -721,7 +721,7 @@ function buildRoom(scene) {
     l.userData.power = l.intensity;
   });
 
-  // Gabungkan geometri per material, tetapi pertahankan setiap objek sebagai grup terpisah.
+  // gabungin geometry yang materialnya sama biar ringan, tapi tiap objek tetep dipisah grupnya
   function batch(root) {
     const bins = new Map();
     root.updateWorldMatrix(true, true);

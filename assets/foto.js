@@ -1,2 +1,2 @@
-// Ganti berkas ini dengan hasil "Unduh foto.js" untuk menyertakan foto kelompok.
+// timpa file ini pakai hasil "Unduh foto.js" kalau mau masukin foto kelompok
 window.fotoKelompok = "";
