@@ -19,11 +19,6 @@ Cukup buka file `index.html` langsung di browser yang mendukung WebGL 2. Tidak p
 - **Pencahayaan:** tersedia mode **Siang** dan **Malam**, serta pengaturan intensitas, warna, dan efek glow LED di tab **Cahaya**.
 - **Reset:** semua perubahan posisi objek dan lampu akan kembali ke awal kalau halaman di-refresh.
 
-## Ganti Foto di Bingkai
-
-1. Klik **Foto kelompok**, lalu pilih foto dari perangkat (tersimpan sementara di browser).
-2. Klik **Unduh foto.js**, lalu timpa file `assets/foto.js` yang ada di folder proyek dengan file baru tersebut supaya fotonya ikut tersimpan di proyek.
-
 ## Struktur Folder
 
 - `index.html`, `style.css`, `app.js` — tampilan antarmuka dan kontrol interaksi.
